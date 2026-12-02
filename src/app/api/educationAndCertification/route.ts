@@ -10,8 +10,8 @@ export async function GET() {
   try {
     await connectToDB();
     return NextResponse.json(await EducationAndCertification.find({}).lean());
-  } catch (error) {
-    console.error("GET /api/educationAndCertification failed", error);
+  } catch {
+    console.error("GET /api/educationAndCertification failed");
     return NextResponse.json({ error: "Unable to load education and certifications." }, { status: 500 });
   }
 }
@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 });
     await connectToDB();
     return NextResponse.json(await EducationAndCertification.create(parsed.data), { status: 201 });
-  } catch (error) {
-    console.error("POST /api/educationAndCertification failed", error);
+  } catch {
+    console.error("POST /api/educationAndCertification failed");
     return NextResponse.json({ error: "Unable to save education and certification content." }, { status: 500 });
   }
 }

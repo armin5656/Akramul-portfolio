@@ -6,9 +6,9 @@ import { parseAdminUpdate } from "@/lib/content-validation";
 
 export const runtime = "nodejs";
 
-function logServerError(context: string, error: unknown) {
-  // Keep detailed diagnostics in Vercel logs; never send connection strings to clients.
-  console.error(`[${context}]`, error);
+function logServerError(context: string) {
+  // Log only static context; database errors may contain credentials or connection details.
+  console.error(`[${context}]`);
 }
 
 export async function GET(request: NextRequest) {
@@ -22,8 +22,8 @@ export async function GET(request: NextRequest) {
     const admin = await Admin.findById(session.adminId).select("_id email createdAt updatedAt").lean();
     if (!admin) return NextResponse.json({ error: "Admin account not found." }, { status: 404 });
     return NextResponse.json([admin]);
-  } catch (error) {
-    logServerError("GET /api/admin failed", error);
+  } catch {
+    logServerError("GET /api/admin failed");
     return NextResponse.json(
       { error: "Unable to load admin information. Check the server database configuration and Vercel runtime logs." },
       { status: 500 }
@@ -59,8 +59,8 @@ export async function PUT(req: NextRequest) {
     }
 
     return NextResponse.json(updatedAdmin);
-  } catch (error) {
-    logServerError("PUT /api/admin failed", error);
+  } catch {
+    logServerError("PUT /api/admin failed");
     return NextResponse.json(
       { error: "Unable to update admin information. Check the server database configuration and Vercel runtime logs." },
       { status: 500 }

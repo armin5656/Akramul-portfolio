@@ -10,8 +10,8 @@ export async function GET() {
   try {
     await connectToDB();
     return NextResponse.json(await Experience.find({}).lean());
-  } catch (error) {
-    console.error("GET /api/experiences failed", error);
+  } catch {
+    console.error("GET /api/experiences failed");
     return NextResponse.json({ error: "Unable to load experiences." }, { status: 500 });
   }
 }
@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 });
     await connectToDB();
     return NextResponse.json(await Experience.create(parsed.data), { status: 201 });
-  } catch (error) {
-    console.error("POST /api/experiences failed", error);
+  } catch {
+    console.error("POST /api/experiences failed");
     return NextResponse.json({ error: "Unable to save the experience." }, { status: 500 });
   }
 }

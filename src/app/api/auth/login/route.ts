@@ -59,8 +59,8 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({ ok: true });
     setSessionCookie(response, createSession(admin.id));
     return response;
-  } catch (error) {
-    console.error("POST /api/auth/login failed", error);
+  } catch {
+    console.error("POST /api/auth/login failed");
     return NextResponse.json({ error: "Sign-in is unavailable. Check server configuration." }, { status: 503 });
   }
 }

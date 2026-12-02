@@ -18,8 +18,8 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await Testimonial.findByIdAndUpdate(id, parsed.data, { new: true, runValidators: true });
     return document ? NextResponse.json(document) : NextResponse.json({ error: "Testimonial not found." }, { status: 404 });
-  } catch (error) {
-    console.error("PUT /api/testimonials/[id] failed", error);
+  } catch {
+    console.error("PUT /api/testimonials/[id] failed");
     return NextResponse.json({ error: "Unable to update the testimonial." }, { status: 500 });
   }
 }
@@ -33,8 +33,8 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await Testimonial.findByIdAndDelete(id);
     return document ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Testimonial not found." }, { status: 404 });
-  } catch (error) {
-    console.error("DELETE /api/testimonials/[id] failed", error);
+  } catch {
+    console.error("DELETE /api/testimonials/[id] failed");
     return NextResponse.json({ error: "Unable to delete the testimonial." }, { status: 500 });
   }
 }

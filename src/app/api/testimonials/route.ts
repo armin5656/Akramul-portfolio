@@ -10,8 +10,8 @@ export async function GET() {
   try {
     await connectToDB();
     return NextResponse.json(await Testimonial.find({}).lean());
-  } catch (error) {
-    console.error("GET /api/testimonials failed", error);
+  } catch {
+    console.error("GET /api/testimonials failed");
     return NextResponse.json({ error: "Unable to load testimonials." }, { status: 500 });
   }
 }
@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 });
     await connectToDB();
     return NextResponse.json(await Testimonial.create(parsed.data), { status: 201 });
-  } catch (error) {
-    console.error("POST /api/testimonials failed", error);
+  } catch {
+    console.error("POST /api/testimonials failed");
     return NextResponse.json({ error: "Unable to save the testimonial." }, { status: 500 });
   }
 }
