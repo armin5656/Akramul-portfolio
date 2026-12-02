@@ -19,8 +19,8 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await Experience.findByIdAndUpdate(id, parsed.data, { new: true, runValidators: true });
     return document ? NextResponse.json(document) : NextResponse.json({ error: "Experience not found." }, { status: 404 });
-  } catch (error) {
-    console.error("PUT /api/experiences/[id] failed", error);
+  } catch {
+    console.error("PUT /api/experiences/[id] failed");
     return NextResponse.json({ error: "Unable to update the experience." }, { status: 500 });
   }
 }
@@ -34,8 +34,8 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await Experience.findByIdAndDelete(id);
     return document ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Experience not found." }, { status: 404 });
-  } catch (error) {
-    console.error("DELETE /api/experiences/[id] failed", error);
+  } catch {
+    console.error("DELETE /api/experiences/[id] failed");
     return NextResponse.json({ error: "Unable to delete the experience." }, { status: 500 });
   }
 }

@@ -18,8 +18,8 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await Article.findByIdAndUpdate(id, parsed.data, { new: true, runValidators: true });
     return document ? NextResponse.json(document) : NextResponse.json({ error: "Article not found." }, { status: 404 });
-  } catch (error) {
-    console.error("PUT /api/articles/[id] failed", error);
+  } catch {
+    console.error("PUT /api/articles/[id] failed");
     return NextResponse.json({ error: "Unable to update the article." }, { status: 500 });
   }
 }
@@ -33,8 +33,8 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await Article.findByIdAndDelete(id);
     return document ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Article not found." }, { status: 404 });
-  } catch (error) {
-    console.error("DELETE /api/articles/[id] failed", error);
+  } catch {
+    console.error("DELETE /api/articles/[id] failed");
     return NextResponse.json({ error: "Unable to delete the article." }, { status: 500 });
   }
 }

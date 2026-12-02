@@ -10,8 +10,8 @@ export async function GET() {
   try {
     await connectToDB();
     return NextResponse.json(await Service.find({}).lean());
-  } catch (error) {
-    console.error("GET /api/services failed", error);
+  } catch {
+    console.error("GET /api/services failed");
     return NextResponse.json({ error: "Unable to load services." }, { status: 500 });
   }
 }
@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 });
     await connectToDB();
     return NextResponse.json(await Service.create(parsed.data), { status: 201 });
-  } catch (error) {
-    console.error("POST /api/services failed", error);
+  } catch {
+    console.error("POST /api/services failed");
     return NextResponse.json({ error: "Unable to save the service." }, { status: 500 });
   }
 }
@@ -43,8 +43,8 @@ export async function DELETE(request: NextRequest) {
     await connectToDB();
     const document = await Service.findByIdAndDelete(id);
     return document ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Service not found." }, { status: 404 });
-  } catch (error) {
-    console.error("DELETE /api/services failed", error);
+  } catch {
+    console.error("DELETE /api/services failed");
     return NextResponse.json({ error: "Unable to delete the service." }, { status: 500 });
   }
 }

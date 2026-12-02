@@ -10,8 +10,8 @@ export async function GET() {
   try {
     await connectToDB();
     return NextResponse.json(await Article.find({}).lean());
-  } catch (error) {
-    console.error("GET /api/articles failed", error);
+  } catch {
+    console.error("GET /api/articles failed");
     return NextResponse.json({ error: "Unable to load articles." }, { status: 500 });
   }
 }
@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: parsed.error }, { status: 400 });
     await connectToDB();
     return NextResponse.json(await Article.create(parsed.data), { status: 201 });
-  } catch (error) {
-    console.error("POST /api/articles failed", error);
+  } catch {
+    console.error("POST /api/articles failed");
     return NextResponse.json({ error: "Unable to save the article." }, { status: 500 });
   }
 }

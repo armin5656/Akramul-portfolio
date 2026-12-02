@@ -18,8 +18,8 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await EducationAndCertification.findByIdAndUpdate(id, parsed.data, { new: true, runValidators: true });
     return document ? NextResponse.json(document) : NextResponse.json({ error: "Content not found." }, { status: 404 });
-  } catch (error) {
-    console.error("PUT /api/educationAndCertification/[id] failed", error);
+  } catch {
+    console.error("PUT /api/educationAndCertification/[id] failed");
     return NextResponse.json({ error: "Unable to update education and certification content." }, { status: 500 });
   }
 }
@@ -33,8 +33,8 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     await connectToDB();
     const document = await EducationAndCertification.findByIdAndDelete(id);
     return document ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Content not found." }, { status: 404 });
-  } catch (error) {
-    console.error("DELETE /api/educationAndCertification/[id] failed", error);
+  } catch {
+    console.error("DELETE /api/educationAndCertification/[id] failed");
     return NextResponse.json({ error: "Unable to delete education and certification content." }, { status: 500 });
   }
 }
